@@ -40,11 +40,18 @@ Branches follow the target macOS release so users can check out a known-good tre
 
 ## Quickstart (`efisync`)
 
-Build the Rust CLI (requires `rustc` / `cargo`):
+### Option A — Download Prebuilt Release (No Rust Required)
+Download the latest release from [GitHub Releases](https://github.com/vladsendrix/15arh05intosh/releases):
+- **`15arh05intosh-usb-kit-<branch>-<version>.zip`**: All-in-one USB installer kit containing the precompiled `efisync` binary, `EFI/`, `config/`, `manifest.toml`, `vendor/Kexts/`, `tools/macrecovery/`, and install docs. Unzip it and run `./efisync` directly.
+- **`efisync-<version>-x86_64-linux.tar.gz`**: Standalone Linux `x86_64` `efisync` CLI binary.
+
+### Option B — Build From Source
+Requires `rustc` / `cargo`:
 
 ```bash
 cargo build --release --manifest-path tools/efisync/Cargo.toml
 ```
+*(After building from source, invoke `./tools/efisync/target/release/efisync` wherever `./efisync` is shown below.)*
 
 ### 1. Keep OpenCore & Kexts Up to Date
 ```bash

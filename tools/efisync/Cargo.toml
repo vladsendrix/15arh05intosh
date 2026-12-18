@@ -17,4 +17,4 @@ sha2 = "0.10"
 time = { version = "0.3", features = ["formatting"] }
 toml = "0.8"
 walkdir = "2.5"
-zip = "2.2"
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
