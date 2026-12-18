@@ -150,6 +150,36 @@ pub fn verify_efi(
         "AMD Patches: {core_checked}/4 core-count patches = {expected_cores} cores, Darwin 25.4.0+ Tahoe patch present"
     ));
 
+    // 4b. Verify AMD Ryzen Booter/Kernel quirks (prevents silent stall on AMD UEFI)
+    let booter_quirks = root
+        .get("Booter")
+        .and_then(Value::as_dictionary)
+        .and_then(|d| d.get("Quirks"))
+        .and_then(Value::as_dictionary)
+        .context("missing Booter.Quirks")?;
+    if booter_quirks.get("EnableWriteUnprotector").and_then(Value::as_boolean) != Some(false) {
+        bail!("Booter.Quirks.EnableWriteUnprotector must be false on AMD Ryzen");
+    }
+    if booter_quirks.get("FixupAppleEfiImages").and_then(Value::as_boolean) != Some(false) {
+        bail!("Booter.Quirks.FixupAppleEfiImages must be false on AMD Ryzen");
+    }
+    if booter_quirks.get("RebuildAppleMemoryMap").and_then(Value::as_boolean) != Some(true)
+        || booter_quirks.get("SyncRuntimePermissions").and_then(Value::as_boolean) != Some(true)
+    {
+        bail!("Booter.Quirks RebuildAppleMemoryMap & SyncRuntimePermissions must be true");
+    }
+    let dummy_pm = root
+        .get("Kernel")
+        .and_then(Value::as_dictionary)
+        .and_then(|d| d.get("Emulate"))
+        .and_then(Value::as_dictionary)
+        .and_then(|d| d.get("DummyPowerManagement"))
+        .and_then(Value::as_boolean);
+    if dummy_pm != Some(true) {
+        bail!("Kernel.Emulate.DummyPowerManagement must be true on AMD Ryzen");
+    }
+    checks.push("AMD Ryzen Quirks: EnableWriteUnprotector=false, FixupAppleEfiImages=false, DummyPowerManagement=true".to_string());
+
     // 5. Profile-specific invariants
     if let Some(prof) = expected_profile {
         verify_profile_invariants(root, acpi_add, kext_add, prof)?;
