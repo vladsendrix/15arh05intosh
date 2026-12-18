@@ -1,0 +1,236 @@
+{
+  "components": {
+    "AMFIPass": {
+      "tag": "local",
+      "asset_name": "vendor/Kexts/AMFIPass.kext",
+      "url": "vendor/Kexts/AMFIPass.kext",
+      "sha256": "3e604035e7cc1fa2a8688a7602d4716ed61a8674568ea7928845801fcd753d49",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": true
+    },
+    "AirportItlwmTahoe": {
+      "tag": "v2.4.0-alpha",
+      "asset_name": "AirportItlwm-Tahoe-v2.4.0-RELEASE-alpha-7204c69.zip",
+      "url": "https://github.com/laobamac/itlwm/releases/download/v2.4.0-alpha/AirportItlwm-Tahoe-v2.4.0-RELEASE-alpha-7204c69.zip",
+      "sha256": "a5d098e6752592435c021aa6e8d08c64ee6aab9f2786660a6c72d7af1218fcf9",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": true
+    },
+    "AppleALC": {
+      "tag": "1.9.8",
+      "asset_name": "AppleALC-1.9.8-RELEASE.zip",
+      "url": "https://github.com/acidanthera/AppleALC/releases/download/1.9.8/AppleALC-1.9.8-RELEASE.zip",
+      "sha256": "d4d36cd2da7863cf7cbfcb0892d45c08457f4f4ddd065a073dd010e46bd63bcb",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "AppleMCEReporterDisabler": {
+      "tag": "local",
+      "asset_name": "vendor/Kexts/AppleMCEReporterDisabler.kext",
+      "url": "vendor/Kexts/AppleMCEReporterDisabler.kext",
+      "sha256": "8c6555eb2c8560db2d22b20acf369360a6b1390544fa05037d1a88e14f14cfe5",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": true
+    },
+    "BlueToolFixup": {
+      "tag": "2.7.3",
+      "asset_name": "BrcmPatchRAM-2.7.3-RELEASE.zip",
+      "url": "https://github.com/hexxyan/BlueToolFixup-FixA2DP/releases/download/2.7.3/BrcmPatchRAM-2.7.3-RELEASE.zip",
+      "sha256": "c303e725f18aa5892fdd1796dbb892337769e6bc5b26c6459f098ae1df21de74",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": true
+    },
+    "BrightnessKeys": {
+      "tag": "1.0.3",
+      "asset_name": "BrightnessKeys-1.0.3-RELEASE.zip",
+      "url": "https://github.com/acidanthera/BrightnessKeys/releases/download/1.0.3/BrightnessKeys-1.0.3-RELEASE.zip",
+      "sha256": "c9a80f6275e39c18886087a70ba0fe615ce45f83b7afa254b74335f7a92b8544",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "CtlnaAHCIPort": {
+      "tag": "local",
+      "asset_name": "vendor/Kexts/CtlnaAHCIPort.kext",
+      "url": "vendor/Kexts/CtlnaAHCIPort.kext",
+      "sha256": "f4fe89e1ecce8220782d02a7812e3bc6e44e1ec766fb56083cb9b4782867009c",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": true
+    },
+    "ECEnabler": {
+      "tag": "1.0.6",
+      "asset_name": "ECEnabler-1.0.6-RELEASE.zip",
+      "url": "https://github.com/averycblack/ECEnabler/releases/download/1.0.6/ECEnabler-1.0.6-RELEASE.zip",
+      "sha256": "e21149519856308c6c4c06e0917aef9e3423ff3e23b6ea77989099f4f2cf0f0a",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "ForgedInvariant": {
+      "tag": "v1.5.0",
+      "asset_name": "ForgedInvariant-1.5.0-RELEASE.zip",
+      "url": "https://git.chefkiss.dev/AppleHax/ForgedInvariant/releases/download/v1.5.0/ForgedInvariant-1.5.0-RELEASE.zip",
+      "sha256": "e684d3bf4c8a10e2b5e1d42ac5c9760e26ed2add8e40e319f3951ea8d41b04c7",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "GenericUSBXHCI": {
+      "tag": "local",
+      "asset_name": "vendor/Kexts/GenericUSBXHCI.kext",
+      "url": "vendor/Kexts/GenericUSBXHCI.kext",
+      "sha256": "bea6ba9f33bd83dae63e6b23ee276759f47bee73536940b0575e09d1eecaf531",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": true
+    },
+    "Innie": {
+      "tag": "v1.3.1",
+      "asset_name": "Innie-1.3.1-RELEASE.zip",
+      "url": "https://github.com/cdf/Innie/releases/download/v1.3.1/Innie-1.3.1-RELEASE.zip",
+      "sha256": "d28c2afcdec311f6068b850d00261a844048fdf38b3383e41742d8972933a970",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "IntelBluetooth": {
+      "tag": "2.5.2-dlc-fix",
+      "asset_name": "IntelBluetoothFirmware-2.5.2-RELEASE.zip",
+      "url": "https://github.com/emulatorchen/IntelBluetoothFirmware/releases/download/2.5.2-dlc-fix/IntelBluetoothFirmware-2.5.2-RELEASE.zip",
+      "sha256": "97011f88e98545a6a38c6b9f5eda390dba57102b9672fac821bfc3284ec422be",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": true
+    },
+    "Lilu": {
+      "tag": "1.7.2",
+      "asset_name": "Lilu-1.7.2-RELEASE.zip",
+      "url": "https://github.com/acidanthera/Lilu/releases/download/1.7.2/Lilu-1.7.2-RELEASE.zip",
+      "sha256": "53967d7dcfaab01023a33df2e969a89522f13d6654a6a56ac4711b62dabf3ab8",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "NVMeFix": {
+      "tag": "1.1.3",
+      "asset_name": "NVMeFix-1.1.3-RELEASE.zip",
+      "url": "https://github.com/acidanthera/NVMeFix/releases/download/1.1.3/NVMeFix-1.1.3-RELEASE.zip",
+      "sha256": "e1d5657ab7ac31f69771708f7b80bf218ab9aa0b8e4c4fe6ff943983037e3dfb",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "NootedRed": {
+      "tag": "v0.8.10",
+      "asset_name": "NootedRed-0.8.10-RELEASE.zip",
+      "url": "https://git.chefkiss.dev/AppleHax/NootedRed/releases/download/v0.8.10/NootedRed-0.8.10-RELEASE.zip",
+      "sha256": "28767001f2bbe12d648313e0e3b0c5adb1ac2c2d1f844e4212ee2f88d486da66",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "NullMothLiberator": {
+      "tag": "v3.0.0-beta.12",
+      "asset_name": "Liberator-Mac-0.12.0.zip",
+      "url": "https://github.com/nullmoth/liberator/releases/download/v3.0.0-beta.12/Liberator-Mac-0.12.0.zip",
+      "sha256": "",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "NullMothNvidiaDriver": {
+      "tag": "v3.4.1",
+      "asset_name": "nullmoth-nvidia-3.4.1.tar.gz",
+      "url": "https://github.com/nullmoth/nvidia-macos-driver/releases/download/v3.4.1/nullmoth-nvidia-3.4.1.tar.gz",
+      "sha256": "",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "OcBinaryData-Btrfs": {
+      "tag": "master",
+      "asset_name": "btrfs_x64.efi",
+      "url": "https://raw.githubusercontent.com/acidanthera/OcBinaryData/master/Drivers/btrfs_x64.efi",
+      "sha256": "d675d680eab57ddf8822527e950aada47ba0ddbb101e4a62f8493f4425c72b70",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "OcBinaryData-HfsPlus": {
+      "tag": "master",
+      "asset_name": "HfsPlus.efi",
+      "url": "https://raw.githubusercontent.com/acidanthera/OcBinaryData/master/Drivers/HfsPlus.efi",
+      "sha256": "a55b5fff36578864ba6792c4c6369c71f6f35b61dd5a853ddf8583cd36c31d8f",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "OpenCorePkg": {
+      "tag": "1.0.8",
+      "asset_name": "OpenCore-1.0.8-RELEASE.zip",
+      "url": "https://github.com/acidanthera/OpenCorePkg/releases/download/1.0.8/OpenCore-1.0.8-RELEASE.zip",
+      "sha256": "2011e8b7216ecb2645d97ea710df965947edd406846e92050b9bc4190be6d27b",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "RealtekRTL8111": {
+      "tag": "v3.0.0",
+      "asset_name": "RealtekRTL8111-V3.0.0.zip",
+      "url": "https://github.com/Mieze/RTL8111_driver_for_OS_X/releases/download/v3.0.0/RealtekRTL8111-V3.0.0.zip",
+      "sha256": "a0f2e64ac3c76e2d416ff88f35a197ce229e74ea78e968631a736a43b4d8231c",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "RestrictEvents": {
+      "tag": "1.1.6",
+      "asset_name": "RestrictEvents-1.1.6-RELEASE.zip",
+      "url": "https://github.com/acidanthera/RestrictEvents/releases/download/1.1.6/RestrictEvents-1.1.6-RELEASE.zip",
+      "sha256": "98170dfae195ddd28b5d95e3f040125a13ca783bcb9bd1e5b8c588e217b14ee6",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "SMCProcessorAMD": {
+      "tag": "1.0.1",
+      "asset_name": "SMCProcessorAMD-1.0.1-RELEASE.zip",
+      "url": "https://github.com/macos86/SMCProcessorAMD/releases/download/1.0.1/SMCProcessorAMD-1.0.1-RELEASE.zip",
+      "sha256": "2622e54c69b38a5e491edd2c9532d98a01a3d3ba23316adaed28af8f4efa8638",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "SimpleHDA": {
+      "tag": "v1.0.4-alpha",
+      "asset_name": "SimpleHDA-Tahoe-v1.0.4-RELEASE-alpha-0748ca7.zip",
+      "url": "https://github.com/laobamac/SimpleHDA/releases/download/v1.0.4-alpha/SimpleHDA-Tahoe-v1.0.4-RELEASE-alpha-0748ca7.zip",
+      "sha256": "0150baa88070aca224d81fb1b11932d2c2d5729d68bbf9d06bb0c3bb6b49f038",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": true
+    },
+    "USBMap": {
+      "tag": "local",
+      "asset_name": "vendor/Kexts/USBMap.kext",
+      "url": "vendor/Kexts/USBMap.kext",
+      "sha256": "b85df39f29dab16bb5911ee90a5764b154e3062e7f075ac98387f14ace4b554b",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": true
+    },
+    "VirtualSMC": {
+      "tag": "1.3.8",
+      "asset_name": "VirtualSMC-1.3.8-RELEASE.zip",
+      "url": "https://github.com/acidanthera/VirtualSMC/releases/download/1.3.8/VirtualSMC-1.3.8-RELEASE.zip",
+      "sha256": "2e29a8aaf91b4eb0bcdf5913ed17e70f5cf76531122acd4132eff7813a54de8b",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "VoodooI2C": {
+      "tag": "v2.9.1",
+      "asset_name": "VoodooI2C-2.9.1-RELEASE.zip",
+      "url": "https://github.com/VoodooI2C/VoodooI2C/releases/download/v2.9.1/VoodooI2C-2.9.1-RELEASE.zip",
+      "sha256": "368e5eb60794583c340764813bd7e8244e94d3d3c06ea5b67034addd539487f4",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "VoodooPS2Controller": {
+      "tag": "2.3.7",
+      "asset_name": "VoodooPS2Controller-2.3.7-RELEASE.zip",
+      "url": "https://github.com/acidanthera/VoodooPS2/releases/download/2.3.7/VoodooPS2Controller-2.3.7-RELEASE.zip",
+      "sha256": "d5483298736ba4b3b82c7203d9a46968c668fb7af732b8b22c2096deb0acf83f",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    },
+    "YogaSMC": {
+      "tag": "1.5.3",
+      "asset_name": "YogaSMC-Release.zip",
+      "url": "https://github.com/zhen-zen/YogaSMC/releases/download/1.5.3/YogaSMC-Release.zip",
+      "sha256": "d212edf601a6f7722f60e63a572ed3e689430d89fdae8a0f5365c8d6f799768e",
+      "updated_at": "2026-12-18T13:52:10.36685846Z",
+      "pinned": false
+    }
+  }
+}

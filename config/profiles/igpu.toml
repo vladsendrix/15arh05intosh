@@ -1,0 +1,15 @@
+name = "igpu"
+description = "AMD Radeon Vega Mobile iGPU (BIOS Switchable Graphics + UMA >= 1GB + NootedRed)"
+smbios_model = "MacBookPro16,2"
+boot_args = "-v debug=0x100 keepsyms=1 ipc_control_port_options=0 -lilubetaall -amfipassbeta -vi2c-force-polling alcid=101 -btlfxa2dpcheck itlwm_he=1"
+csr_active_config = "03080000"
+pat_mode = "shaneee"
+
+[acpi_enable]
+"SSDT-Disable_GPU_GPP0.aml" = true
+"SSDT-PNLF.aml" = true
+
+[kext_enable]
+"Lilu.kext" = true
+"AMFIPass.kext" = true
+"NootedRed.kext" = true
