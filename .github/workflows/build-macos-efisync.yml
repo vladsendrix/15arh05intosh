@@ -1,0 +1,63 @@
+name: Build efisync for macOS (x86_64)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag to attach the macOS binary to"
+        required: true
+        default: "v0.1.0-alpha.1"
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable + x86_64-apple-darwin target
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup target add x86_64-apple-darwin
+          rustc --version
+          cargo --version
+
+      - name: Run unit tests
+        run: cargo test --manifest-path tools/efisync/Cargo.toml
+
+      - name: Build release binary for macOS x86_64
+        run: |
+          cargo build --release --target x86_64-apple-darwin --manifest-path tools/efisync/Cargo.toml
+          file tools/efisync/target/x86_64-apple-darwin/release/efisync
+          file tools/efisync/target/x86_64-apple-darwin/release/efisync | grep -q "x86_64"
+
+      - name: Package macOS release tarball
+        env:
+          VERSION: ${{ inputs.release_tag }}
+        run: |
+          mkdir -p dist/stage-bin
+          cp tools/efisync/target/x86_64-apple-darwin/release/efisync dist/stage-bin/efisync
+          strip dist/stage-bin/efisync
+          codesign --force --sign - dist/stage-bin/efisync
+          cp LICENSE README.md dist/stage-bin/
+          ARCHIVE="efisync-${VERSION}-x86_64-macos.tar.gz"
+          tar -C dist/stage-bin -czf "dist/${ARCHIVE}" efisync LICENSE README.md
+          shasum -a 256 "dist/${ARCHIVE}"
+
+      - name: Upload asset to GitHub Release and update SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.release_tag }}
+        run: |
+          ARCHIVE="efisync-${VERSION}-x86_64-macos.tar.gz"
+          gh release upload "${VERSION}" "dist/${ARCHIVE}" --clobber
+          if gh release download "${VERSION}" -p SHA256SUMS.txt -O dist/SHA256SUMS.txt 2>/dev/null; then
+            grep -v " ${ARCHIVE}\$" dist/SHA256SUMS.txt > dist/SHA256SUMS.new || true
+            (cd dist && shasum -a 256 "${ARCHIVE}") >> dist/SHA256SUMS.new
+            mv dist/SHA256SUMS.new dist/SHA256SUMS.txt
+            gh release upload "${VERSION}" dist/SHA256SUMS.txt --clobber
+          fi
