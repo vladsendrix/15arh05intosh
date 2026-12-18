@@ -1,4 +1,4 @@
-# Declarative manifest for Lenovo Legion 5 15ARH05 (Ryzen 5 4600H + GTX 1650 / Vega iGPU)
+# Declarative manifest for Lenovo Legion 5 15ARH05 / R7000 2020 (Ryzen 4000H + NVIDIA Turing / AMD Vega)
 # Auto-updatable upstreams, pinned community forks, and locked local kexts.
 
 [settings]
@@ -47,7 +47,7 @@ kind = "driver"
 source_type = "github_raw"
 url = "https://raw.githubusercontent.com/acidanthera/OcBinaryData/master/Drivers/btrfs_x64.efi"
 pinned = false
-notes = "Btrfs UEFI driver for CachyOS OpenLinuxBoot dual-boot"
+notes = "Btrfs UEFI driver for Linux OpenLinuxBoot dual-boot"
 extract = [
   { from = "btrfs_x64.efi", to = "EFI/OC/Drivers/btrfs_x64.efi" },
 ]

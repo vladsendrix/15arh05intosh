@@ -44,9 +44,9 @@ enum Commands {
         #[arg(long)]
         force: bool,
     },
-    /// Fetch AMD_Vanilla patches.plist, apply Tahoe 25.4+ fix and set 6 cores (4600H)
+    /// Fetch AMD_Vanilla patches.plist, apply Tahoe 25.4+ fix and set physical core count
     AmdPatches {
-        /// Physical CPU core count (Ryzen 5 4600H = 6)
+        /// Physical CPU core count (6 for Ryzen 5 4600H, 8 for Ryzen 7 4800H)
         #[arg(long, default_value_t = 6)]
         cores: u8,
     },
@@ -55,16 +55,16 @@ enum Commands {
         /// Target GPU/boot profile: nvidia, igpu, or install
         #[arg(long, default_value = "nvidia")]
         profile: String,
-        /// Enable SSDT-Disable_NVMe_GPP1.aml to hide Samsung PM981a from macOS
-        #[arg(long)]
-        disable_pm981a: bool,
+        /// Enable SSDT-Disable_NVMe_GPP1.aml to hide an incompatible NVMe in slot GPP1 (e.g. Samsung PM981/PM981a, SK hynix PC611) from macOS
+        #[arg(long, alias = "disable-pm981a")]
+        disable_nvme_gpp1: bool,
     },
-    /// Validate EFI/OC/config.plist, on-disk binaries, 6-core AMD patches, profile invariants, and ocvalidate
+    /// Validate EFI/OC/config.plist, on-disk binaries, AMD core-count patches, profile invariants, and ocvalidate
     Verify {
         /// Assert profile-specific invariants (nvidia, igpu, or install)
         #[arg(long)]
         profile: Option<String>,
-        /// Expected physical core count in cpuid_cores_per_package
+        /// Expected physical core count in cpuid_cores_per_package (6 for 4600H, 8 for 4800H)
         #[arg(long, default_value_t = 6)]
         cores: u8,
     },
@@ -91,8 +91,8 @@ fn main() -> Result<()> {
         Commands::AmdPatches { cores } => cmd_amd_patches(&root, cores),
         Commands::Build {
             profile,
-            disable_pm981a,
-        } => cmd_build(&root, &profile, disable_pm981a),
+            disable_nvme_gpp1,
+        } => cmd_build(&root, &profile, disable_nvme_gpp1),
         Commands::Verify { profile, cores } => cmd_verify(&root, profile.as_deref(), cores),
         Commands::Scrub { check } => cmd_scrub(&root, check),
     }
@@ -332,7 +332,7 @@ fn cmd_amd_patches(root: &Path, cores: u8) -> Result<()> {
     Ok(())
 }
 
-fn cmd_build(root: &Path, profile_name: &str, disable_pm981a: bool) -> Result<()> {
+fn cmd_build(root: &Path, profile_name: &str, disable_nvme_gpp1: bool) -> Result<()> {
     let base_plist = root.join("config/base.plist");
     let profile_path = root.join(format!("config/profiles/{profile_name}.toml"));
     let smbios_path = root.join("smbios.local.toml");
@@ -340,13 +340,13 @@ fn cmd_build(root: &Path, profile_name: &str, disable_pm981a: bool) -> Result<()
 
     let prof = profile::load_profile(&profile_path)?;
     let smbios = profile::load_local_smbios(&smbios_path)?;
-    profile::build_config(&base_plist, &prof, smbios.as_ref(), disable_pm981a, &out_plist)?;
+    profile::build_config(&base_plist, &prof, smbios.as_ref(), disable_nvme_gpp1, &out_plist)?;
     println!(
-        "Built {} (profile={}, smbios_injected={}, disable_pm981a={})",
+        "Built {} (profile={}, smbios_injected={}, disable_nvme_gpp1={})",
         out_plist.display(),
         prof.name,
         smbios.is_some(),
-        disable_pm981a
+        disable_nvme_gpp1
     );
     Ok(())
 }

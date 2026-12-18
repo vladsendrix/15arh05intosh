@@ -1,5 +1,5 @@
 name = "nvidia"
-description = "NVIDIA GTX 1650 Mobile (BIOS Discrete Graphics MUX + NullMoth v3.4+ Metal driver)"
+description = "NVIDIA Turing Mobile dGPU (GTX 1650 / 1650 Ti / RTX 2060 — BIOS Discrete Graphics MUX + NullMoth Metal driver)"
 smbios_model = "MacBookPro16,1"
 boot_args = "-v debug=0x100 keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 -lilubetaall -amfipassbeta -vi2c-force-polling alcid=101 -btlfxa2dpcheck itlwm_he=1"
 # 0x0A43 little-endian (43 0A 00 00) required by NullMoth Auxiliary Kernel Collection & kext loading

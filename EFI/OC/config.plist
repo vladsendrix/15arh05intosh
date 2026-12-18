@@ -24,7 +24,7 @@
 			</dict>
 			<dict>
 				<key>Comment</key>
-				<string>Hide Samsung PM981a (_SB.PCI0.GPP1.DEV0) from macOS if needed</string>
+				<string>Hide incompatible NVMe in slot GPP1 (_SB.PCI0.GPP1.DEV0) from macOS if needed</string>
 				<key>Enabled</key>
 				<false/>
 				<key>Path</key>
@@ -2567,7 +2567,7 @@
 				<key>Arguments</key>
 				<string></string>
 				<key>Comment</key>
-				<string>Btrfs driver for CachyOS</string>
+				<string>Btrfs driver for Linux dual-boot</string>
 				<key>Enabled</key>
 				<true/>
 				<key>HideVerbose</key>

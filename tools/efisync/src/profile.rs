@@ -1,5 +1,5 @@
 use anyhow::{Context, Result, bail};
-use plist::{Dictionary, Value};
+use plist::Value;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 use std::fs;
@@ -65,12 +65,12 @@ pub fn build_config(
     base_plist_path: &Path,
     profile: &ProfileOverlay,
     local_smbios: Option<&LocalSmbios>,
-    disable_pm981a: bool,
+    disable_nvme_gpp1: bool,
     out_plist_path: &Path,
 ) -> Result<()> {
     let mut doc = Value::from_file(base_plist_path)
         .with_context(|| format!("failed to read {}", base_plist_path.display()))?;
-    apply_profile(&mut doc, profile, local_smbios, disable_pm981a)?;
+    apply_profile(&mut doc, profile, local_smbios, disable_nvme_gpp1)?;
     if let Some(parent) = out_plist_path.parent() {
         fs::create_dir_all(parent)?;
     }
@@ -83,7 +83,7 @@ pub fn apply_profile(
     doc: &mut Value,
     profile: &ProfileOverlay,
     local_smbios: Option<&LocalSmbios>,
-    disable_pm981a: bool,
+    disable_nvme_gpp1: bool,
 ) -> Result<()> {
     let root = doc
         .as_dictionary_mut()
@@ -91,7 +91,7 @@ pub fn apply_profile(
 
     // 1. ACPI -> Add toggles
     let mut acpi_toggles = profile.acpi_enable.clone();
-    if disable_pm981a {
+    if disable_nvme_gpp1 {
         acpi_toggles.insert("SSDT-Disable_NVMe_GPP1.aml".to_string(), true);
     }
     if let Some(acpi_arr) = root
@@ -279,12 +279,13 @@ pub fn validate_kext_order(kexts: &[Value]) -> Result<()> {
 
 #[cfg(test)]
 fn make_empty_dict_value() -> Value {
-    Value::Dictionary(Dictionary::new())
+    Value::Dictionary(plist::Dictionary::new())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use plist::Dictionary;
 
     fn minimal_base_doc() -> Value {
         let mut root = Dictionary::new();

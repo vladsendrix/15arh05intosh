@@ -1,7 +1,8 @@
 /*
  * SSDT-Disable_NVMe_GPP1.dsl
- * Hides NVMe Slot 1 (\_SB.PCI0.GPP1 / Samsung PM981a) from macOS while keeping it
- * visible to Linux and Windows. Enable via `efisync build --disable-pm981a` if PM981a panics.
+ * Hides NVMe Slot 1 (\_SB.PCI0.GPP1, e.g. Samsung PM981/PM981a or SK hynix PC611)
+ * from macOS while keeping it visible to Linux and Windows.
+ * Enable via `efisync build --disable-nvme-gpp1` if the drive in GPP1 panics macOS.
  */
 DefinitionBlock ("", "SSDT", 2, "LEGION", "NoPM981", 0x00001000)
 {
