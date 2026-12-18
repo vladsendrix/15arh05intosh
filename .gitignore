@@ -1,0 +1,8 @@
+smbios.local.toml
+tools/efisync/target/
+.cache/
+dist/
+*.dmg
+*.tar.gz
+*.zip
+.DS_Store

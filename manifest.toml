@@ -1,0 +1,360 @@
+# Declarative manifest for Lenovo Legion 5 15ARH05 (Ryzen 5 4600H + GTX 1650 / Vega iGPU)
+# Auto-updatable upstreams, pinned community forks, and locked local kexts.
+
+[settings]
+efi_dir = "EFI"
+vendor_dir = "vendor/Kexts"
+cache_dir = ".cache"
+lock_file = "manifest.lock.json"
+
+[[component]]
+name = "OpenCorePkg"
+kind = "opencore"
+source_type = "github_release"
+repo = "acidanthera/OpenCorePkg"
+include_prerelease = false
+asset_pattern = '^OpenCore-.*-RELEASE\.zip$'
+pinned = false
+notes = "OpenCore bootloader, standard drivers, Sample.plist, ocvalidate, macrecovery"
+extract = [
+  { from = "X64/EFI/BOOT/BOOTx64.efi", to = "EFI/BOOT/BOOTx64.efi" },
+  { from = "X64/EFI/OC/OpenCore.efi", to = "EFI/OC/OpenCore.efi" },
+  { from = "X64/EFI/OC/Drivers/OpenRuntime.efi", to = "EFI/OC/Drivers/OpenRuntime.efi" },
+  { from = "X64/EFI/OC/Drivers/OpenCanopy.efi", to = "EFI/OC/Drivers/OpenCanopy.efi" },
+  { from = "X64/EFI/OC/Drivers/OpenLinuxBoot.efi", to = "EFI/OC/Drivers/OpenLinuxBoot.efi" },
+  { from = "X64/EFI/OC/Drivers/ResetNvramEntry.efi", to = "EFI/OC/Drivers/ResetNvramEntry.efi" },
+  { from = "X64/EFI/OC/Drivers/ToggleSipEntry.efi", to = "EFI/OC/Drivers/ToggleSipEntry.efi" },
+  { from = "Utilities/ocvalidate/ocvalidate.linux", to = ".cache/bin/ocvalidate", executable = true },
+  { from = "Docs/Sample.plist", to = ".cache/OpenCore-Sample.plist" },
+  { from = "Utilities/macrecovery/macrecovery.py", to = "tools/macrecovery/macrecovery.py", executable = true },
+  { from = "Utilities/macrecovery/boards.json", to = "tools/macrecovery/boards.json" },
+]
+
+[[component]]
+name = "OcBinaryData-HfsPlus"
+kind = "driver"
+source_type = "github_raw"
+url = "https://raw.githubusercontent.com/acidanthera/OcBinaryData/master/Drivers/HfsPlus.efi"
+pinned = false
+notes = "Apple HFS+ UEFI driver for macOS recovery/installers"
+extract = [
+  { from = "HfsPlus.efi", to = "EFI/OC/Drivers/HfsPlus.efi" },
+]
+
+[[component]]
+name = "OcBinaryData-Btrfs"
+kind = "driver"
+source_type = "github_raw"
+url = "https://raw.githubusercontent.com/acidanthera/OcBinaryData/master/Drivers/btrfs_x64.efi"
+pinned = false
+notes = "Btrfs UEFI driver for CachyOS OpenLinuxBoot dual-boot"
+extract = [
+  { from = "btrfs_x64.efi", to = "EFI/OC/Drivers/btrfs_x64.efi" },
+]
+
+[[component]]
+name = "Lilu"
+kind = "kext"
+source_type = "github_release"
+repo = "acidanthera/Lilu"
+include_prerelease = false
+asset_pattern = '^Lilu-.*-RELEASE\.zip$'
+pinned = false
+extract = [
+  { from = "Lilu.kext", to = "EFI/OC/Kexts/Lilu.kext" },
+]
+
+[[component]]
+name = "VirtualSMC"
+kind = "kext"
+source_type = "github_release"
+repo = "acidanthera/VirtualSMC"
+include_prerelease = false
+asset_pattern = '^VirtualSMC-.*-RELEASE\.zip$'
+pinned = false
+extract = [
+  { from = "Kexts/VirtualSMC.kext", to = "EFI/OC/Kexts/VirtualSMC.kext" },
+  { from = "Kexts/SMCBatteryManager.kext", to = "EFI/OC/Kexts/SMCBatteryManager.kext" },
+  { from = "Kexts/SMCLightSensor.kext", to = "EFI/OC/Kexts/SMCLightSensor.kext" },
+]
+
+[[component]]
+name = "AppleALC"
+kind = "kext"
+source_type = "github_release"
+repo = "acidanthera/AppleALC"
+include_prerelease = false
+asset_pattern = '^AppleALC-.*-RELEASE\.zip$'
+pinned = false
+extract = [
+  { from = "AppleALC.kext", to = "EFI/OC/Kexts/AppleALC.kext" },
+]
+
+[[component]]
+name = "SimpleHDA"
+kind = "kext"
+source_type = "github_release"
+repo = "laobamac/SimpleHDA"
+include_prerelease = true
+asset_pattern = '^SimpleHDA-Tahoe-.*-RELEASE.*\.zip$'
+pinned = true
+notes = "Pinned fork (laobamac/SimpleHDA): restores AppleHDA removed in macOS 26 Tahoe (MinKernel 25.0.0)"
+extract = [
+  { from = "SimpleHDA.kext", to = "EFI/OC/Kexts/SimpleHDA.kext" },
+]
+
+[[component]]
+name = "RestrictEvents"
+kind = "kext"
+source_type = "github_release"
+repo = "acidanthera/RestrictEvents"
+include_prerelease = false
+asset_pattern = '^RestrictEvents-.*-RELEASE\.zip$'
+pinned = false
+extract = [
+  { from = "RestrictEvents.kext", to = "EFI/OC/Kexts/RestrictEvents.kext" },
+]
+
+[[component]]
+name = "BrightnessKeys"
+kind = "kext"
+source_type = "github_release"
+repo = "acidanthera/BrightnessKeys"
+include_prerelease = false
+asset_pattern = '^BrightnessKeys-.*-RELEASE\.zip$'
+pinned = false
+extract = [
+  { from = "BrightnessKeys.kext", to = "EFI/OC/Kexts/BrightnessKeys.kext" },
+]
+
+[[component]]
+name = "NVMeFix"
+kind = "kext"
+source_type = "github_release"
+repo = "acidanthera/NVMeFix"
+include_prerelease = false
+asset_pattern = '^NVMeFix-.*-RELEASE\.zip$'
+pinned = false
+extract = [
+  { from = "NVMeFix.kext", to = "EFI/OC/Kexts/NVMeFix.kext" },
+]
+
+[[component]]
+name = "ECEnabler"
+kind = "kext"
+source_type = "github_release"
+repo = "1Revenger1/ECEnabler"
+include_prerelease = false
+asset_pattern = '^ECEnabler-.*-RELEASE\.zip$'
+pinned = false
+extract = [
+  { from = "ECEnabler.kext", to = "EFI/OC/Kexts/ECEnabler.kext" },
+]
+
+[[component]]
+name = "VoodooPS2Controller"
+kind = "kext"
+source_type = "github_release"
+repo = "acidanthera/VoodooPS2"
+include_prerelease = false
+asset_pattern = '^VoodooPS2Controller-.*-RELEASE\.zip$'
+pinned = false
+extract = [
+  { from = "VoodooPS2Controller.kext", to = "EFI/OC/Kexts/VoodooPS2Controller.kext" },
+]
+
+[[component]]
+name = "VoodooI2C"
+kind = "kext"
+source_type = "github_release"
+repo = "VoodooI2C/VoodooI2C"
+include_prerelease = false
+asset_pattern = '^VoodooI2C-.*-RELEASE\.zip$'
+pinned = false
+extract = [
+  { from = "VoodooI2C.kext", to = "EFI/OC/Kexts/VoodooI2C.kext" },
+  { from = "VoodooI2CHID.kext", to = "EFI/OC/Kexts/VoodooI2CHID.kext" },
+]
+
+[[component]]
+name = "RealtekRTL8111"
+kind = "kext"
+source_type = "github_release"
+repo = "Mieze/RTL8111_driver_for_OS_X"
+include_prerelease = false
+asset_pattern = '^RealtekRTL8111-.*\.zip$'
+pinned = false
+extract = [
+  { from = "Release/RealtekRTL8111.kext", to = "EFI/OC/Kexts/RealtekRTL8111.kext" },
+]
+
+[[component]]
+name = "YogaSMC"
+kind = "kext"
+source_type = "github_release"
+repo = "zhen-zen/YogaSMC"
+include_prerelease = false
+asset_pattern = '^YogaSMC-Release\.zip$'
+pinned = false
+extract = [
+  { from = "YogaSMC.kext", to = "EFI/OC/Kexts/YogaSMC.kext" },
+]
+
+[[component]]
+name = "Innie"
+kind = "kext"
+source_type = "github_release"
+repo = "cdf/Innie"
+include_prerelease = false
+asset_pattern = '^Innie-.*-RELEASE\.zip$'
+pinned = false
+extract = [
+  { from = "Innie.kext", to = "EFI/OC/Kexts/Innie.kext" },
+]
+
+[[component]]
+name = "SMCProcessorAMD"
+kind = "kext"
+source_type = "github_release"
+repo = "Lorys89/SMCProcessorAMD"
+include_prerelease = false
+asset_pattern = '^SMCProcessorAMD-.*-RELEASE\.zip$'
+pinned = false
+extract = [
+  { from = "SMCProcessorAMD.kext", to = "EFI/OC/Kexts/SMCProcessorAMD.kext" },
+]
+
+[[component]]
+name = "AirportItlwmTahoe"
+kind = "kext"
+source_type = "github_release"
+repo = "laobamac/itlwm"
+include_prerelease = true
+asset_pattern = '^AirportItlwm-Tahoe-.*-RELEASE.*\.zip$'
+pinned = true
+notes = "Pinned fork (laobamac/itlwm): native Wi-Fi for AX200 on macOS 26 Tahoe (official stops at Sonoma)"
+extract = [
+  { from = "AirportItlwm.kext", to = "EFI/OC/Kexts/AirportItlwmTahoe.kext" },
+]
+
+[[component]]
+name = "IntelBluetooth"
+kind = "kext"
+source_type = "github_release"
+repo = "emulatorchen/IntelBluetoothFirmware"
+include_prerelease = true
+asset_pattern = '^IntelBluetoothFirmware-.*-RELEASE\.zip$'
+pinned = true
+notes = "Pinned fork (emulatorchen): fixes Bluetooth HID devices pairing without connecting"
+extract = [
+  { from = "IntelBluetoothFirmware.kext", to = "EFI/OC/Kexts/IntelBluetoothFirmware.kext" },
+  { from = "IntelBTPatcher.kext", to = "EFI/OC/Kexts/IntelBTPatcher.kext" },
+]
+
+[[component]]
+name = "BlueToolFixup"
+kind = "kext"
+source_type = "github_release"
+repo = "hexxyan/BlueToolFixup-FixA2DP"
+include_prerelease = true
+asset_pattern = '^BrcmPatchRAM-.*-RELEASE\.zip$'
+pinned = true
+notes = "Pinned fork (hexxyan): fixes silent AirPods A2DP on Intel Bluetooth with -btlfxa2dpcheck"
+extract = [
+  { from = "BlueToolFixup.kext", to = "EFI/OC/Kexts/BlueToolFixup.kext" },
+]
+
+[[component]]
+name = "NootedRed"
+kind = "kext"
+source_type = "forgejo_release"
+repo = "https://git.chefkiss.dev/api/v1/repos/AppleHax/NootedRed"
+include_prerelease = false
+asset_pattern = '^NootedRed-.*-RELEASE\.zip$'
+pinned = false
+notes = "AMD Renoir Vega iGPU driver (enabled only in igpu profile)"
+extract = [
+  { from = "NootedRed.kext", to = "EFI/OC/Kexts/NootedRed.kext" },
+]
+
+[[component]]
+name = "ForgedInvariant"
+kind = "kext"
+source_type = "forgejo_release"
+repo = "https://git.chefkiss.dev/api/v1/repos/AppleHax/ForgedInvariant"
+include_prerelease = false
+asset_pattern = '^ForgedInvariant-.*-RELEASE\.zip$'
+pinned = false
+extract = [
+  { from = "ForgedInvariant.kext", to = "EFI/OC/Kexts/ForgedInvariant.kext" },
+]
+
+[[component]]
+name = "GenericUSBXHCI"
+kind = "kext"
+source_type = "pinned_local"
+pinned = true
+notes = "AMD Renoir Big Sur+ modified build (1.3.0b2) — never overwrite with RehabMan upstream"
+extract = [
+  { from = "vendor/Kexts/GenericUSBXHCI.kext", to = "EFI/OC/Kexts/GenericUSBXHCI.kext" },
+]
+
+[[component]]
+name = "USBMap"
+kind = "kext"
+source_type = "pinned_local"
+pinned = true
+notes = "Lenovo Legion 5 15ARH05 custom USB port map (XHC0 6:0:3 + XHC1 6:0:4)"
+extract = [
+  { from = "vendor/Kexts/USBMap.kext", to = "EFI/OC/Kexts/USBMap.kext" },
+]
+
+[[component]]
+name = "AMFIPass"
+kind = "kext"
+source_type = "pinned_local"
+pinned = true
+notes = "AMFIPass 1.4.1 required by NullMoth NVIDIA driver and macOS 26 Tahoe"
+extract = [
+  { from = "vendor/Kexts/AMFIPass.kext", to = "EFI/OC/Kexts/AMFIPass.kext" },
+]
+
+[[component]]
+name = "AppleMCEReporterDisabler"
+kind = "kext"
+source_type = "pinned_local"
+pinned = true
+notes = "Disables AppleIntelMCEReporter on AMD platforms"
+extract = [
+  { from = "vendor/Kexts/AppleMCEReporterDisabler.kext", to = "EFI/OC/Kexts/AppleMCEReporterDisabler.kext" },
+]
+
+[[component]]
+name = "CtlnaAHCIPort"
+kind = "kext"
+source_type = "pinned_local"
+pinned = true
+notes = "AMD FCH SATA AHCI controller compatibility"
+extract = [
+  { from = "vendor/Kexts/CtlnaAHCIPort.kext", to = "EFI/OC/Kexts/CtlnaAHCIPort.kext" },
+]
+
+[[component]]
+name = "NullMothNvidiaDriver"
+kind = "tracker"
+source_type = "github_release"
+repo = "nullmoth/nvidia-macos-driver"
+include_prerelease = false
+asset_pattern = '^nullmoth-nvidia-.*\.tar\.gz$'
+pinned = false
+notes = "Installed inside macOS (/Library/Extensions); tracked by efisync check"
+
+[[component]]
+name = "NullMothLiberator"
+kind = "tracker"
+source_type = "github_release"
+repo = "nullmoth/liberator"
+include_prerelease = true
+asset_pattern = '.*'
+pinned = false
+notes = "Optional macOS 27 GoldenGate experimental bridge; tracked by efisync check"

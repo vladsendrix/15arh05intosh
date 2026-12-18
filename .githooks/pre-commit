@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if command -v efisync >/dev/null 2>&1; then
+  exec efisync scrub --check
+elif [ -x "./tools/efisync/target/release/efisync" ]; then
+  exec ./tools/efisync/target/release/efisync scrub --check
+else
+  exec cargo run --quiet --manifest-path ./tools/efisync/Cargo.toml -- scrub --check
+fi

@@ -1,0 +1,9 @@
+# Copy this file to smbios.local.toml (gitignored) and fill in your generated SMBIOS values.
+# Leave fields empty in Git; use `efisync build` to inject local values into EFI/OC/config.plist.
+
+system_product_name = "MacBookPro16,1"
+system_serial_number = ""
+mlb = ""
+system_uuid = ""
+# 6-byte hex MAC address (e.g. your Realtek RTL8111 MAC without colons, 12 hex chars)
+rom = ""
